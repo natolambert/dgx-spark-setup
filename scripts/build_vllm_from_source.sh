@@ -33,7 +33,7 @@ cd "$BUILD_DIR"
 echo ""
 echo "[1/5] Creating virtual environment..."
 STEP_START=$(date +%s)
-~/.local/bin/uv venv "$VENV_DIR" --python 3.12
+uv venv "$VENV_DIR" --python 3.12
 source "$VENV_DIR/bin/activate"
 STEP_END=$(date +%s)
 echo "  -> Done in $((STEP_END - STEP_START)) seconds"
@@ -42,7 +42,7 @@ echo "  -> Done in $((STEP_END - STEP_START)) seconds"
 echo ""
 echo "[2/5] Installing PyTorch cu130..."
 STEP_START=$(date +%s)
-~/.local/bin/uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
 STEP_END=$(date +%s)
 echo "  -> Done in $((STEP_END - STEP_START)) seconds"
 
@@ -63,7 +63,7 @@ export PATH="$CUDA_HOME/bin:$PATH"
 export LD_LIBRARY_PATH="$CUDA_HOME/lib64:$LD_LIBRARY_PATH"
 export TORCH_CUDA_ARCH_LIST="12.1a"
 export TRITON_PTXAS_PATH=/usr/local/cuda/bin/ptxas
-export MAX_JOBS=4  # Limit parallel jobs to avoid OOM
+export MAX_JOBS=$(nproc)  # use all cores so it's not too slow
 
 echo "  CUDA_HOME=$CUDA_HOME"
 echo "  TORCH_CUDA_ARCH_LIST=$TORCH_CUDA_ARCH_LIST"
@@ -71,14 +71,14 @@ echo "  TRITON_PTXAS_PATH=$TRITON_PTXAS_PATH"
 echo "  MAX_JOBS=$MAX_JOBS"
 
 # Install build dependencies
-~/.local/bin/uv pip install -r requirements/build.txt
 python use_existing_torch.py
+uv pip install -r requirements/build.txt
 
 # Step 5: Build vLLM
 echo ""
-echo "[5/5] Building vLLM (this takes 20-30 minutes)..."
+echo "[5/5] Building vLLM (this takes about 80 minutes using all cores :-( )..."
 STEP_START=$(date +%s)
-~/.local/bin/uv pip install --no-build-isolation -e .
+uv pip install --no-build-isolation -e .
 STEP_END=$(date +%s)
 BUILD_TIME=$((STEP_END - STEP_START))
 echo "  -> Build completed in ${BUILD_TIME} seconds ($((BUILD_TIME / 60)) minutes)"
@@ -87,7 +87,7 @@ echo "  -> Build completed in ${BUILD_TIME} seconds ($((BUILD_TIME / 60)) minute
 echo ""
 echo "============================================"
 echo "Verifying installation..."
-python -c "import vllm; print(f'vLLM version: {vllm.__version__}')"
+python -c "from vllm import LLM; import vllm; print(f'vLLM {vllm.__version__} loaded successfully')"
 
 TOTAL_END=$(date +%s)
 TOTAL_TIME=$((TOTAL_END - TOTAL_START))
