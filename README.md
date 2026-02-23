@@ -138,6 +138,12 @@ pip install vllm==0.12.0
 vLLM provides CUDA 13.0 wheels at their nightly index:
 
 ```bash
+# Create virtualenv with uv
+uv venv .venv --python 3.12
+
+# Install PyTorch cu130 first! (aarch64 wheels exist!)
+uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+
 # Use uv (pip's --extra-index-url behavior is unreliable)
 uv pip install -U vllm --extra-index-url https://wheels.vllm.ai/nightly/cu130
 ```
