@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
 BUILD_DIR="${REPO_DIR}/vllm-build"
 VENV_DIR="${BUILD_DIR}/venv"
-VLLM_VERSION="${VLLM_VERSION:-v0.13.0}"
+VLLM_VERSION="${VLLM_VERSION:-v0.16.0}"
 
 echo "============================================"
 echo "vLLM Build from Source for DGX Spark"
@@ -76,7 +76,7 @@ uv pip install -r requirements/build.txt
 
 # Step 5: Build vLLM
 echo ""
-echo "[5/5] Building vLLM (this takes about 80 minutes using all cores :-( )..."
+echo "[5/5] Building vLLM (this can take 20-80 minutes depending on version and hardware)..."
 STEP_START=$(date +%s)
 uv pip install --no-build-isolation -e .
 STEP_END=$(date +%s)
