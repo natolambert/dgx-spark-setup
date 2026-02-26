@@ -83,7 +83,7 @@ ImportError: libcudart.so.12: cannot open shared object file: No such file or di
 
 **The DGX Spark ML ecosystem is fragile.** There are no stable cu130 aarch64 vLLM releases yet. We pin to a specific nightly wheel that may stop being hosted at any time.
 
-**Fallback**: If the pinned wheel stops working, see [Building vLLM from Source](#building-vllm-from-source-fallback) (~25-35 min build time).
+**Fallback**: If the pinned wheel stops working, see [Building vLLM from Source](#building-vllm-from-source-fallback) (20-80 min build time).
 
 ## Quick Start
 
@@ -486,7 +486,7 @@ Try `--vllm_enforce_eager` to disable CUDA graphs.
 
 ## Building vLLM from Source (Fallback)
 
-If the pinned wheel stops working, you can build vLLM from source. **Estimated time: 25-35 minutes.**
+If the pinned wheel stops working, you can build vLLM from source. **Estimated time: 20-80 minutes depending on version and hardware.**
 
 ### Automated Script
 
@@ -498,7 +498,7 @@ cd ~/dev/dgx-spark-setup
 This script:
 1. Creates a fresh virtualenv
 2. Installs PyTorch cu130
-3. Clones vLLM v0.13.0
+3. Clones vLLM v0.16.0
 4. Builds with CUDA 13 / sm_121a support
 5. Reports timing for each step
 
@@ -513,7 +513,7 @@ source vllm-build/bin/activate
 uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
 
 # 3. Clone vLLM
-git clone --depth 1 --branch v0.13.0 https://github.com/vllm-project/vllm.git
+git clone --depth 1 --branch v0.16.0 https://github.com/vllm-project/vllm.git
 cd vllm
 
 # 4. Set CUDA 13 environment
