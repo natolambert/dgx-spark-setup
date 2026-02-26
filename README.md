@@ -95,8 +95,8 @@ source .venv/bin/activate
 # 2. Install PyTorch cu130 (aarch64 wheels exist!)
 uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
 
-# 3. Install vLLM cu130 (pinned to v0.13.0 stable)
-uv pip install "vllm @ https://wheels.vllm.ai/72506c98349d6bcd32b4e33eec7b5513453c1502/vllm-0.13.0%2Bcu130-cp38-abi3-manylinux_2_35_aarch64.whl"
+# 3. Install vLLM cu130
+uv pip install -U vllm --extra-index-url https://wheels.vllm.ai/nightly/cu130
 
 # 4. DON'T install flash-attn (vLLM bundles FlashInfer, SDPA is faster on Blackwell anyway)
 ```
